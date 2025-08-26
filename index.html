@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Feliz Cumpleaños Mi Amor</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <style>
       * {
         margin: 0;
@@ -19,8 +23,38 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         padding: 20px;
         text-align: center;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .floating-balloons {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .balloon {
+        position: absolute;
+        width: 40px;
+        height: 50px;
+        border-radius: 50%;
+        animation: float 15s infinite ease-in-out;
+        opacity: 0.7;
+        z-index: 0;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-100px) rotate(20deg);
+        }
       }
 
       .container {
@@ -28,11 +62,15 @@
         max-width: 500px;
         background: rgba(255, 255, 255, 0.95);
         border-radius: 20px;
-        padding: 25px;
-        box-shadow: 0 10px 30px rgba(160, 65, 85, 0.2);
+        padding: 30px;
+        box-shadow: 0 15px 35px rgba(160, 65, 85, 0.3);
         margin: 20px 0;
         position: relative;
         overflow: hidden;
+        z-index: 2;
+        border: 8px solid transparent;
+        background-clip: padding-box;
+        position: relative;
       }
 
       .container::before {
@@ -40,9 +78,50 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: 100%;
-        height: 5px;
-        background: linear-gradient(to right, #ff6b6b, #ff8e8e, #ff6b6b);
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        margin: -10px;
+        border-radius: 25px;
+        background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ff6b6b, #ff8e8e);
+        animation: borderAnimation 3s infinite linear;
+      }
+
+      @keyframes borderAnimation {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .ribbon {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 100px;
+        height: 100px;
+        overflow: hidden;
+      }
+
+      .ribbon::before {
+        content: 'Special';
+        position: absolute;
+        display: block;
+        width: 150px;
+        padding: 5px 0;
+        background: linear-gradient(45deg, #e84a7c, #ff8e8e);
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        transform: rotate(45deg);
+        right: -40px;
+        top: 30px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
       }
 
       header {
@@ -51,36 +130,105 @@
       }
 
       h1 {
-        color: #c54b6e;
-        font-size: 2.2rem;
-        margin-bottom: 10px;
-        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        color: #f6c5c5;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        position: relative;
+        display: inline-block;
+        padding: 0 10px;
+      }
+
+      h1::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #e84a7c,
+          transparent
+        );
       }
 
       .birthday-person {
-        font-size: 1.8rem;
+        font-size: 2rem;
         color: #e84a7c;
         font-weight: bold;
-        margin: 15px 0;
-        padding: 8px 15px;
+        margin: 20px 0;
+        padding: 12px 20px;
         display: inline-block;
-        border-radius: 15px;
-        background: rgba(255, 214, 221, 0.5);
+        border-radius: 50px;
+        background: rgba(255, 214, 221, 0.7);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s;
+      }
+
+      .birthday-person:hover {
+        transform: scale(1.05);
+      }
+
+      .birthday-person::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.5),
+          transparent
+        );
+        transition: 0.5s;
+      }
+
+      .birthday-person:hover::before {
+        left: 100%;
       }
 
       .message {
         background-color: #fff8f9;
-        padding: 20px;
+        padding: 25px;
         border-radius: 15px;
-        margin: 20px 0;
-        box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
-        line-height: 1.6;
+        margin: 25px 0;
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+        line-height: 1.7;
+        text-align: center;
+        position: relative;
+        border: 2px dashed #ff8e8e;
+      }
+
+      .message p {
+        margin-bottom: 15px;
+        position: relative;
+        padding-left: 25px;
         text-align: left;
+      }
+
+      .message p::before {
+        content: '❤';
+        position: absolute;
+        left: 0;
+        color: #e84a7c;
+      }
+
+      .message p:last-child {
+        font-weight: bold;
+        color: #c54b6e;
+        margin-top: 20px;
+        font-style: italic;
       }
 
       .cassette-container {
         width: 100%;
-        margin: 25px 0;
+        margin: 30px 0;
         perspective: 1000px;
       }
 
@@ -90,7 +238,7 @@
         background: linear-gradient(to bottom, #2c3e50, #1a2530);
         border-radius: 15px;
         position: relative;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
         overflow: hidden;
         cursor: pointer;
         transition: transform 0.5s ease;
@@ -229,15 +377,24 @@
         color: #7c4d4d;
         font-size: 0.9rem;
         padding: 10px;
+        text-align: center;
+        z-index: 2;
+      }
+
+      .signature {
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.5rem;
+        margin-top: 10px;
+        color: #c54b6e;
       }
 
       @media (max-width: 400px) {
         h1 {
-          font-size: 1.8rem;
+          font-size: 2rem;
         }
 
         .birthday-person {
-          font-size: 1.5rem;
+          font-size: 1.6rem;
         }
 
         .container {
@@ -249,11 +406,22 @@
         }
       }
     </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
+    <div class="floating-balloons" id="balloons"></div>
+
     <div class="container">
+      <div class="ribbon"></div>
+
       <header>
-        <h1>¡Feliz Cumpleaños!</h1>
+        <h1>
+          <i class="fas fa-birthday-cake"></i> ¡Feliz Cumpleaños!
+          <i class="fas fa-birthday-cake"></i>
+        </h1>
         <div class="birthday-person">Para mi Amor</div>
       </header>
 
@@ -265,7 +433,7 @@
         <p>
           Que todos tus deseos se hagan realidad. ¡Te mereces todo lo mejor!
         </p>
-        <p>Con todo mi amor,</p>
+        <p>Con todo mi amor</p>
         <p>Tu Pareja</p>
       </section>
 
@@ -290,7 +458,11 @@
       </section>
     </div>
 
-    <footer>Creado con ❤️</footer>
+    <footer>
+      Creado con <i class="fas fa-heart" style="color: #e84a7c"></i> para el
+      cumpleaños de mi pareja
+      <div class="signature">Con todo mi amor</div>
+    </footer>
 
     <script>
       // Crear corazones flotantes
@@ -306,6 +478,28 @@
           heart.style.left = Math.random() * 100 + '%';
           heart.style.animationDelay = Math.random() * 5 + 's';
           heartsContainer.appendChild(heart);
+        }
+      }
+
+      // Crear globos flotantes
+      function createBalloons() {
+        const balloonsContainer = document.getElementById('balloons');
+        const balloonColors = [
+          '#ff6b6b',
+          '#e84a7c',
+          '#ff8e8e',
+          '#c54b6e',
+          '#ff9a9e',
+        ];
+
+        for (let i = 0; i < 12; i++) {
+          const balloon = document.createElement('div');
+          balloon.className = 'balloon';
+          balloon.style.left = Math.random() * 100 + '%';
+          balloon.style.animationDelay = Math.random() * 10 + 's';
+          balloon.style.backgroundColor =
+            balloonColors[Math.floor(Math.random() * balloonColors.length)];
+          balloonsContainer.appendChild(balloon);
         }
       }
 
@@ -337,6 +531,7 @@
       });
 
       createHearts();
+      createBalloons();
     </script>
   </body>
 </html>
